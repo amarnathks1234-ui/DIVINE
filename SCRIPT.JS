@@ -1243,7 +1243,7 @@ function renderVerifiedProductDetails(container, product) {
                         src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(details.demoVideoId)}?autoplay=1&mute=1&playsinline=1"
                         title="${escapeHTML(product.model)} product demonstration video"
                         allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        referrerpolicy="strict-origin-when-cross-origin"
+                        referrerpolicy="${window.location.protocol === 'https:' ? 'no-referrer-when-downgrade' : 'strict-origin-when-cross-origin'}"
                         loading="lazy"
                         allowfullscreen></iframe>
                 </div>`
