@@ -1,5 +1,183 @@
 const WHATSAPP_NUMBER = "919645490736";
 
+function resetPageScrollOnReload() {
+    if (!window.performance || typeof window.performance.getEntriesByType !== "function") {
+        return;
+    }
+
+    const navigation = window.performance.getEntriesByType("navigation")[0];
+    if (!navigation || navigation.type !== "reload") {
+        return;
+    }
+
+    const previousScrollRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+
+    const scrollToTop = () => {
+        const root = document.documentElement;
+        const previousScrollBehavior = root.style.scrollBehavior;
+        root.style.scrollBehavior = "auto";
+        window.scrollTo(0, 0);
+        root.style.scrollBehavior = previousScrollBehavior;
+    };
+
+    scrollToTop();
+    window.addEventListener("pageshow", () => {
+        window.setTimeout(() => {
+            scrollToTop();
+            window.history.scrollRestoration = previousScrollRestoration;
+        }, 0);
+    }, { once: true });
+}
+
+resetPageScrollOnReload();
+
+function createSmartProVerifiedDetails(options) {
+    const paperSize = `${options.paperSizeInches}-inch`;
+    const hardwareItems = [
+        ["Processor", "Dual Core 32-bit LX7, 240 MHz"],
+        ["Keypad", "35 keys"],
+        ["Keypad operation", "Direct press for the first function; Shift + key for the second"],
+        ["Display", `${options.display} display`],
+        ["Storage", "8 GB, expandable to 32 GB"],
+        ["Battery", "7.4 V / 2600 mAh Li-ion; optional 5200 mAh Li-ion"],
+        ["Input power / charger", options.inputPower],
+        ["Dimensions", "154.40 × 258.38 × 95.04 mm"],
+        ["Weight", "875 g"],
+        ["Power switch", "Push to turn on; push and hold to turn off"],
+        ["Paper roll holder", "Available"]
+    ];
+
+    if (options.hasBatteryCompartments) {
+        hardwareItems.push(
+            ["RTC battery compartment", "Available"],
+            ["Main battery compartment", "Available"]
+        );
+    }
+
+    return {
+        image: options.image,
+        paperSize,
+        summary: `Portable ${paperSize} direct-thermal GST billing with Wi-Fi, Bluetooth and NGX XPOS Lite data management.`,
+        description: [
+            `The ${options.model} is a portable ${paperSize} direct-thermal billing machine with a 35-key keypad and ${options.display} display. Built-in 802.11n Wi-Fi and Bluetooth support wireless connectivity, with data management through the NGX XPOS Lite mobile app.`,
+            "Designed for retail and food-service counters, it supports forward and reverse GST, QSR, KOT table billing and calculator billing. The app supports item and report management, database import and export, device settings and receipt configuration. The printer supports business logos and up to 10 lines each for headers and footers."
+        ],
+        features: [
+            {
+                icon: "smartphone",
+                title: "Manage with XPOS Lite",
+                description: "Manage items, reports and device settings; import or export the database and configure receipt labels."
+            },
+            {
+                icon: "refresh-cw",
+                title: "Over-the-air updates",
+                description: "OTA supports item imports, data security and firmware updates."
+            },
+            {
+                icon: "printer",
+                title: `${options.paperSizeInches}-inch thermal printing`,
+                description: "Direct-thermal printing at 45 mm per second, with logo support and up to 10 header and footer lines each."
+            },
+            {
+                icon: "receipt",
+                title: "GST and food-service billing",
+                description: "Supports forward and reverse GST, QSR, KOT table billing and calculator billing."
+            },
+            {
+                icon: "database",
+                title: "Expandable storage",
+                description: "8 GB storage, expandable to 32 GB."
+            },
+            {
+                icon: "plug",
+                title: "Counter peripherals",
+                description: `${options.usbType} USB hub for an external POS printer, barcode scanner and keyboard; weighing scales and cash drawers can also connect.`
+            }
+        ],
+        specificationGroups: [
+            {
+                title: "Hardware",
+                items: hardwareItems
+            },
+            {
+                title: "Printing",
+                items: [
+                    ["Method", "Direct thermal"],
+                    ["Printer size", `${options.paperSizeInches} inch thermal`],
+                    ["Printing speed", "45 mm/s"],
+                    ["Header / footer", "Up to 10 lines each"],
+                    ["Logo printing", "Supported"]
+                ]
+            },
+            {
+                title: "Connectivity",
+                items: [
+                    ["Wi-Fi", "Inbuilt 802.11n, up to 150 Mbps"],
+                    ["Wi-Fi range", "Indoor up to 25 m; outdoor up to 75 m"],
+                    ["Bluetooth", "Bluetooth LE, Bluetooth 5 and Bluetooth mesh"],
+                    ["Bluetooth range", "Indoor up to 10 m; outdoor up to 25 m line of sight"],
+                    ["Bluetooth data rate", "125 kbps–2 Mbps"],
+                    ["Data transfer", "Via the NGX XPOS Lite mobile application"],
+                    ["USB", `1 × ${options.usbType} USB hub for an external POS printer, barcode scanner and keyboard`],
+                    ["Weighing scale", "Connectable; some brands may require integration"],
+                    ["Cash drawer", "Connects directly to the device"]
+                ]
+            },
+            {
+                title: "Software capabilities",
+                items: [
+                    ["XPOS Lite app", "Item and report management, device settings, database import/export and receipt configuration"],
+                    ["Item capacity", "2,000 PLUs; up to 250 items per bill"],
+                    ["Billing modes", "QSR (normal/fast-food), KOT table billing and calculator billing"],
+                    ["GST", "Forward and reverse GST"],
+                    ["Other tax calculations", "CESS, IGST and VAT"],
+                    ["OTA", "Item imports, data security and firmware updates"],
+                    ["Calculation and returns", "Accurate billing and bill return/refund calculations"],
+                    ["Departments, groups, tables and UDN", "100 each"],
+                    ["Reports", "25+ item-wise, bill-wise, day-wise and user-wise reports"],
+                    ["Receipt header/footer", "10 lines each"],
+                    ["Stock maintenance", "PLU stock"],
+                    ["Duplicate bills", "Current or previous bills"],
+                    ["Sales price options", "3 prices with table-wise price mapping"],
+                    ["Previous bill amount", "Display supported"],
+                    ["Open-price billing", "Supported"],
+                    ["Item editing", "Edit/delete items in the current bill"],
+                    ["Easy Return Cash", "Cash calculator for change return"],
+                    ["Table management", "Table merging, table shifting and guest/chair settings"],
+                    ["Token printing", "Supported in QSR and KOT modes"],
+                    ["Data security", "OTP sent to the owner"],
+                    ["Configurable labels", "Supported"],
+                    ["Configurable print labels", "Supported"],
+                    ["Discounts", "Item- and bill-level discounts in rupees or percentage"],
+                    ["UDN commission", "Salesperson commission supported"]
+                ]
+            }
+        ],
+        demoNote: `A verified ${options.model} demonstration video is not available in the project yet. This space is ready for a matching product video.`,
+        brochureURL: options.brochureURL,
+        faqs: [
+            {
+                question: `What type of receipts does the ${options.model} print?`,
+                answer: `It uses ${options.paperSizeInches}-inch direct-thermal paper at 45 mm per second, supports logo printing and allows up to 10 lines each for the receipt header and footer.`
+            },
+            {
+                question: `Can I manage the ${options.model} from a phone?`,
+                answer: "The NGX XPOS Lite app supports item and report management, device settings, database import/export and receipt configuration."
+            },
+            {
+                question: `Which billing modes does the ${options.model} support?`,
+                answer: "It supports forward and reverse GST, QSR, KOT table billing and calculator billing."
+            },
+            {
+                question: "Which external devices can connect?",
+                answer: `${options.usbType} USB hub connectivity supports an external POS printer, barcode scanner and keyboard. Weighing scales and cash drawers can also be connected.`
+            }
+        ],
+        relatedProductIds: options.relatedProductIds
+    };
+}
+
 const PRODUCTS = [
     {
         id: "smart-pro-plus",
@@ -21,29 +199,402 @@ const PRODUCTS = [
         specifications: {
             "Technical specifications": "Additional specifications to be added."
         },
-        applications: "Retail & restaurant, as stated on the homepage."
+        applications: "Retail & restaurant, as stated on the homepage.",
+        verifiedDetails: {
+            image: "IMAGES/smart-pro-plus-spp92tb-cutout.png",
+            summary: "Portable 2-inch direct-thermal billing with Wi-Fi, Bluetooth and XPOS Lite data management.",
+            description: [
+                "The SPP92TB is a portable billing machine with a 2-inch direct-thermal printer, keypad and graphic display. Built-in Wi-Fi and Bluetooth connect it with NGX XPOS Lite for data and device management.",
+                "For retail counters and food-service businesses, it supports GST billing along with QSR and KOT workflows. It can print business logos and up to 10 lines of header and footer content, and supports weighing scales and cash drawers."
+            ],
+            features: [
+                {
+                    icon: "smartphone",
+                    title: "Manage with XPOS Lite",
+                    description: "Manage items, reports and device settings from the NGX XPOS Lite mobile app."
+                },
+                {
+                    icon: "refresh-cw",
+                    title: "Over-the-air updates",
+                    description: "OTA supports item imports, data security and firmware updates."
+                },
+                {
+                    icon: "printer",
+                    title: "2-inch thermal printing",
+                    description: "Direct-thermal printing at 45 mm per second, with logo support."
+                },
+                {
+                    icon: "receipt",
+                    title: "GST and food-service billing",
+                    description: "Supports forward and reverse GST, plus QSR and KOT billing modes."
+                },
+                {
+                    icon: "database",
+                    title: "Expandable storage",
+                    description: "8 GB onboard storage, expandable to 32 GB."
+                },
+                {
+                    icon: "plug",
+                    title: "Counter peripherals",
+                    description: "Supports weighing scales and cash drawers; its USB hub can connect listed peripherals."
+                }
+            ],
+            specificationGroups: [
+                {
+                    title: "Hardware",
+                    items: [
+                        ["Processor", "Dual Core 32-bit LX7, 240 MHz"],
+                        ["Keypad", "35 keys (direct press + Shift)"],
+                        ["Display", "192 × 64 graphic display"],
+                        ["Storage", "8 GB, expandable to 32 GB"],
+                        ["Battery", "7.4 V / 2600 mAh; optional 5200 mAh"],
+                        ["Input power", "9 V / 4 A"],
+                        ["Dimensions", "154.40 × 258.38 × 95.04 mm"],
+                        ["Weight", "875 g"]
+                    ]
+                },
+                {
+                    title: "Printing",
+                    items: [
+                        ["Method", "Direct thermal"],
+                        ["Printer size", "2 inch"],
+                        ["Printing speed", "45 mm/s"],
+                        ["Header / footer", "Up to 10 lines each"],
+                        ["Logo printing", "Supported"]
+                    ]
+                },
+                {
+                    title: "Connectivity",
+                    items: [
+                        ["Wi-Fi", "Inbuilt 802.11n, up to 150 Mbps"],
+                        ["Wi-Fi range", "Indoor 25 m; outdoor 75 m"],
+                        ["Bluetooth", "Inbuilt Bluetooth LE, Bluetooth 5 and mesh"],
+                        ["Bluetooth range", "Indoor 10 m; outdoor 25 m line of sight"],
+                        ["Bluetooth data rate", "125 kbps–2 Mbps"],
+                        ["USB", "1 × Type-A USB hub for external POS printer, barcode scanner and keyboard"],
+                        ["Other connections", "Weighing scale and cash drawer"]
+                    ]
+                },
+                {
+                    title: "Software capabilities",
+                    items: [
+                        ["Item capacity", "2000 PLUs; up to 250 items per bill"],
+                        ["Billing modes", "QSR, KOT table billing and calculator billing"],
+                        ["GST", "Forward and reverse GST"],
+                        ["Other tax calculations", "CESS, IGST and VAT"],
+                        ["Reports", "25+ reports"],
+                        ["Prices and discounts", "3 sale prices; item- and bill-level discounts in rupees or percentage"],
+                        ["Table management", "Merge, shift and guest settings"],
+                        ["Users", "1 member, 1 manager and 3 users"],
+                        ["Departments, groups, tables and UDN", "100 each"],
+                        ["Token printing", "Supported in QSR and KOT modes"],
+                        ["Configurable labels", "Supported"],
+                        ["Open-price billing", "Supported"],
+                        ["Item editing", "Edit and delete items"],
+                        ["Easy Return Cash", "Supported"],
+                        ["UDN commission", "Salesperson commission supported"]
+                    ]
+                }
+            ],
+            demoNote: "A verified SPP92TB demonstration video is not available in the project yet. This space is ready for a matching product video.",
+            brochureURL: "https://www.ngxtechnologies.com/brochures/smart-pro-plus-spp92tb-2-billing-machine.pdf",
+            faqs: [
+                {
+                    question: "What type of receipts does the SPP92TB print?",
+                    answer: "It uses direct-thermal 2-inch paper and prints at 45 mm per second. It also supports logo printing and up to 10 header and 10 footer lines."
+                },
+                {
+                    question: "Can I manage the machine from a phone?",
+                    answer: "NGX XPOS Lite supports item and report management, device settings, database import and export, and receipt customization. The reference does not specify supported phone operating systems."
+                },
+                {
+                    question: "Which wireless connections are built in?",
+                    answer: "The SPP92TB includes 802.11n Wi-Fi and Bluetooth LE, Bluetooth 5 and Bluetooth mesh. The listed ranges are up to 25 m indoors / 75 m outdoors for Wi-Fi and 10 m indoors / 25 m line of sight for Bluetooth."
+                },
+                {
+                    question: "Can it connect to other counter equipment?",
+                    answer: "It supports weighing scales and cash drawers. Its USB Type-A port functions as a hub for an external POS printer, barcode scanner and keyboard."
+                }
+            ],
+            relatedProductIds: ["smart-pro-plus-spp93", "smart-pro-sp92", "smart-pro-sp93"]
+        }
     },
     {
         id: "handheld-ticketing",
         name: "Handheld Ticketing Machine",
-        model: "",
+        model: "HTM210",
         title: "Handheld Ticketing Machine",
         image: "IMAGES/handheld-ticketing.png",
         imageAvailable: true,
-        summary: "Product details to be added.",
+        summary: "HTM210 handheld ticketing and billing machine with a 2-inch thermal printer and up to 1,000 receipts per charge.",
         price: "₹9,500",
-        previousPrice: "₹11,000"
+        previousPrice: "₹11,000",
+        description: "A lightweight handheld ticketing and billing machine with a graphic display, 7.4 V Li-ion battery and a 2-inch thermal printer. NGX lists use cases including bus ticketing, microfinance and loan collection, parking, toll plazas, van distribution and food trucks.",
+        features: [
+            "30-key alphanumeric keypad and 435 g listed weight",
+            "Real-time clock automatically updates date and time",
+            "2-inch thermal printer with paper-end sensor",
+            "Battery indicator and soft-touch power key",
+            "Easy paper loading and B-type USB PC interface",
+            "4 GB built-in memory"
+        ],
+        specifications: {
+            "Printer size": "2 inch",
+            "Print resolution": "8 dots/mm",
+            "Print speed": "50 mm/s in specifications; key features list 55 mm/s (verify)",
+            "Battery": "7.4 V Li-ion, 2200 mAh",
+            "Memory": "4 GB built-in"
+        },
+        applications: "Bus ticketing, microfinance and loan collection, parking, billing, toll plazas, van distribution and food trucks.",
+        verifiedDetails: {
+            image: "IMAGES/handheld-ticketing.png",
+            imageCaption: "HTM210 · handheld ticketing and billing",
+            paperSize: "2-inch",
+            summary: "435 g handheld ticketing and billing with a 2-inch printer and up to 1,000 receipts per charge.",
+            featuresHeading: "Built for ticketing on the move",
+            overviewHeading: "Portable ticketing, billing and field collection",
+            specificationLabel: "SYSTEM DETAILS",
+            description: [
+                "The NGX HTM210 is a handheld ticketing and billing machine with a graphic display, 30-key alphanumeric keypad and a 2-inch thermal printer. Its 7.4 V, 2200 mAh Li-ion battery is specified for approximately 1,000 receipts per charge.",
+                "NGX lists bus ticketing, microfinance and loan collection, parking and billing, toll plazas, van distribution and food trucks among its intended uses. The device includes a real-time clock, paper-end sensor, easy paper loading and a B-type USB PC interface."
+            ],
+            features: [
+                {
+                    icon: "keyboard",
+                    title: "Handheld keypad design",
+                    description: "Ergonomic 30-key alphanumeric keypad; the product page lists a 435 g weight."
+                },
+                {
+                    icon: "clock-3",
+                    title: "Real-time clock",
+                    description: "Automatically updates the date and time."
+                },
+                {
+                    icon: "printer",
+                    title: "2-inch thermal printing",
+                    description: "203 dpi (8 dots/mm) printing, a tear bar and a print-head reliability rating of 100 km."
+                },
+                {
+                    icon: "battery-medium",
+                    title: "Up to 1,000 receipts per charge",
+                    description: "7.4 V, 2200 mAh Li-ion battery with a battery-level indicator."
+                },
+                {
+                    icon: "file-input",
+                    title: "Simple field operation",
+                    description: "Soft-touch power key, paper-end sensor and easy paper loading."
+                },
+                {
+                    icon: "usb",
+                    title: "PC interface and built-in memory",
+                    description: "Connects to a PC through a USB B-type cable and includes 4 GB of built-in memory."
+                }
+            ],
+            specificationGroups: [
+                {
+                    title: "Hardware",
+                    items: [
+                        ["Controller", "Microcontroller-based system; processor model not specified"],
+                        ["Keypad", "30-key alphanumeric"],
+                        ["Operator display", "128 × 64 pixel graphics LCD"],
+                        ["Real-time clock", "Automatically updates date and time"],
+                        ["Battery", "7.4 V Li-ion, 2200 mAh"],
+                        ["Input power", "9.0 V, 750 mA"],
+                        ["Battery indication", "Available"],
+                        ["Built-in memory", "4 GB"]
+                    ]
+                },
+                {
+                    title: "Printing",
+                    items: [
+                        ["Method", "Thermal"],
+                        ["Printer size", "2 inch"],
+                        ["Print resolution", "8 dots/mm (203 dpi)"],
+                        ["Printing speed", "50 mm/s in the specifications table; key features list 55 mm/s—confirm with supplier"],
+                        ["Print-head reliability", "100 km"],
+                        ["Cutter method", "Tear bar"],
+                        ["Paper-end sensor", "Available"],
+                        ["Paper loading", "Easy Paper Loading Technology"],
+                        ["Print font", "English, 9 × 15 (W × H)"],
+                        ["Character size", "1.5 × 3.0 mm (W × H)"],
+                        ["Logo storage memory", "Maximum 4 KB"]
+                    ]
+                },
+                {
+                    title: "Connectivity and operation",
+                    items: [
+                        ["PC interface", "USB B-type cable"],
+                        ["Power key", "Soft-touch ON/OFF key"],
+                        ["Receipts per charge", "Approximately 1,000, per NGX product information"],
+                        ["Offline operation", "NGX FAQ says it can work offline and sync later"]
+                    ]
+                },
+                {
+                    title: "Dimensions and weight",
+                    items: [
+                        ["Dimensions (L × W × H)", "229 × 82 × 48 mm"],
+                        ["Weight", "435 g in specifications; key features say less than 435 g—confirm with supplier"]
+                    ]
+                }
+            ],
+            demoNote: "The NGX product page does not provide a demonstration video. This space is ready for a matching HTM210 video.",
+            brochureURL: "https://www.ngxtechnologies.com/brochures/handheld-ticketing-machine-htm210.pdf",
+            faqs: [
+                {
+                    question: "What is the HTM210 handheld machine?",
+                    answer: "The HTM210 is a handheld ticketing and billing machine with a 2-inch thermal printer, a listed weight of 435 g and approximately 1,000 receipts per charge. NGX lists bus and parking ticketing, field billing and on-the-go receipts among its uses."
+                },
+                {
+                    question: "How many tickets does the handheld machine print per charge?",
+                    answer: "NGX states approximately 1,000 receipts per charge and lists 4 GB of onboard memory. Its product FAQ says it can work offline and sync later."
+                },
+                {
+                    question: "Can the HTM210 be used as a handheld billing machine?",
+                    answer: "Yes. NGX describes it as a ticketing and billing device for GST bills and receipts, including retail billing, van sales, parking and field collection."
+                }
+            ],
+            relatedProductIds: []
+        }
     },
     {
         id: "nunix-pos",
         name: "NUNIX Android Touch POS",
-        model: "",
+        model: "NUNIX",
         title: "NUNIX Android Touch POS",
         image: "IMAGES/nunix-android-touch-pos.png",
         imageAvailable: true,
-        summary: "Product details to be added.",
+        summary: "14.1-inch Android touch POS with a quad-core processor, Wi-Fi, Bluetooth and Ethernet.",
         price: "₹41,250",
-        previousPrice: "₹55,000"
+        previousPrice: "₹55,000",
+        description: "The NUNIX is a full-size Android touch POS terminal for retail, restaurants and service businesses.",
+        features: [
+            "14.1-inch 10-point capacitive touchscreen",
+            "Cortex A53 1.6 GHz quad-core processor and 4 GB DDR3 RAM",
+            "Wi-Fi, Bluetooth 4.0 and 10/100 Ethernet",
+            "Three USB 2.0 host ports plus one USB OTG port",
+            "One SD card slot and 3.5 mm audio jack",
+            "Connects an external POS printer and barcode scanner over USB"
+        ],
+        specifications: {
+            "Display": "14.1-inch TFT, 1920 × 1080",
+            "Processor": "Cortex A53, 1.6 GHz quad-core",
+            "RAM": "4 GB DDR3",
+            "Connectivity": "Wi-Fi, Bluetooth 4.0, Ethernet and USB"
+        },
+        applications: "Retail, restaurants and service businesses; the NGX page also names larger restaurants and supermarkets.",
+        verifiedDetails: {
+            image: "IMAGES/nunix-android-touch-pos.png",
+            imageCaption: "NUNIX · 14.1-inch Android touch POS",
+            paperSize: "14.1-inch touchscreen",
+            summary: "14.1-inch Android touchscreen POS with quad-core processing, Wi-Fi, Bluetooth and Ethernet.",
+            featuresHeading: "A full-size touchscreen for busy counters",
+            overviewHeading: "Android POS for retail, restaurants and service businesses",
+            specificationLabel: "SYSTEM SPECIFICATIONS",
+            description: [
+                "The NUNIX is a full-size Android point-of-sale terminal with a 14.1-inch TFT touchscreen, Cortex A53 quad-core processor and 4 GB of DDR3 RAM. NGX positions it for retail, restaurants and service businesses.",
+                "Wi-Fi, Bluetooth 4.0, Ethernet and USB connectivity support external POS printers and barcode scanners. The terminal has a 10-point capacitive touch panel, built-in speakers and an SD card slot; it does not have a receipt printer built in."
+            ],
+            features: [
+                {
+                    icon: "monitor",
+                    title: "14.1-inch Full HD touchscreen",
+                    description: "1920 × 1080 TFT display with a 10-point capacitive touch panel."
+                },
+                {
+                    icon: "cpu",
+                    title: "Quad-core system",
+                    description: "Cortex A53 processor at 1.6 GHz with 4 GB DDR3 RAM."
+                },
+                {
+                    icon: "smartphone",
+                    title: "Android POS platform",
+                    description: "Runs Android; the NGX description/specification table says Android 9.0, while its feature list says Android 6.0. Confirm the supplied version."
+                },
+                {
+                    icon: "hard-drive",
+                    title: "Expandable connectivity",
+                    description: "Includes an SD card slot, three USB host ports, a USB OTG port and a 3.5 mm earphone jack."
+                },
+                {
+                    icon: "wifi",
+                    title: "Network connections",
+                    description: "802.11b/g/n Wi-Fi, Bluetooth 4.0 and 10/100 Ethernet."
+                },
+                {
+                    icon: "printer",
+                    title: "Connect external POS peripherals",
+                    description: "Receipt printer and barcode scanner connect over USB. There is no printer built into the terminal."
+                }
+            ],
+            specificationGroups: [
+                {
+                    title: "System",
+                    items: [
+                        ["CPU", "Cortex A53, 1.6 GHz, quad-core"],
+                        ["RAM", "4 GB DDR3"],
+                        ["Storage (source discrepancy)", "System specification table: 32 GB Flash; key-feature list: 16 GB NAND Flash. Confirm the correct configuration."],
+                        ["Operating system (source discrepancy)", "Description/specification table: Android 9.0; key-feature list: Android 6.0. Confirm the installed version."]
+                    ]
+                },
+                {
+                    title: "Display and touch",
+                    items: [
+                        ["LCD", "14.1-inch TFT"],
+                        ["Resolution", "1920 × 1080"],
+                        ["Visual area", "310 mm (H) × 175 mm (V)"],
+                        ["Viewing angles", "45 / 45 / 20 / 45"],
+                        ["Contrast ratio", "20.83402778 (as listed by NGX)"],
+                        ["Brightness", "250 cd/m²"],
+                        ["Screen ratio", "0.672916667 (as listed by NGX)"],
+                        ["Touch panel", "10-point capacitive"]
+                    ]
+                },
+                {
+                    title: "Connectivity and audio",
+                    items: [
+                        ["Wi-Fi", "802.11 b/g/n"],
+                        ["Bluetooth", "Bluetooth 4.0"],
+                        ["Ethernet", "10M/100M port"],
+                        ["USB", "3 × USB 2.0 host; 1 × USB OTG"],
+                        ["SD card", "1 slot"],
+                        ["Audio", "3.5 mm earphone jack"],
+                        ["Loudspeaker", "2 × 1.5 W"]
+                    ]
+                },
+                {
+                    title: "Power, dimensions and environment",
+                    items: [
+                        ["Input", "12 V / 3 A"],
+                        ["Power consumption", "25 W maximum"],
+                        ["Dimensions (W × D × H)", "360 × 220 × 360 mm"],
+                        ["Net weight", "2.7 kg"],
+                        ["Operating condition", "0–50 °C; 20–90% RH"],
+                        ["Storage condition", "20–70 °C; 10–90% RH"]
+                    ]
+                },
+                {
+                    title: "Printer and scanner connections",
+                    items: [
+                        ["Built-in receipt printer", "Not included"],
+                        ["External POS printer", "Connects over USB"],
+                        ["Barcode scanner", "Connects over USB"]
+                    ]
+                }
+            ],
+            demoNote: "The NGX product page does not provide a demonstration video. This space is ready for a matching NUNIX POS video.",
+            brochureURL: "https://www.ngxtechnologies.com/brochures/android-touch-pos-nunix.pdf",
+            faqs: [
+                {
+                    question: "What is the NUNIX POS?",
+                    answer: "The NUNIX is an Android touch POS terminal with a 14.1-inch capacitive touchscreen and a quad-core processor. It runs Android apps and supports external POS printers and barcode scanners over USB."
+                },
+                {
+                    question: "Does the NUNIX have a printer built in?",
+                    answer: "No. Connect an external POS printer over USB. A barcode scanner can connect the same way."
+                }
+            ],
+            relatedProductIds: ["windows-touch-pos"]
+        }
     },
     {
         id: "palmtec-amphibia",
@@ -65,7 +616,18 @@ const PRODUCTS = [
         imageAvailable: true,
         summary: "Product details to be added.",
         price: "₹14,000",
-        previousPrice: "₹16,500"
+        previousPrice: "₹16,500",
+        verifiedDetails: createSmartProVerifiedDetails({
+            model: "SP92TB",
+            paperSizeInches: 2,
+            display: "16 × 2 character",
+            inputPower: "5 V / 2 A travel adapter",
+            usbType: "Type-C",
+            image: "IMAGES/smart-pro-sp92.png",
+            hasBatteryCompartments: true,
+            brochureURL: "https://www.ngxtechnologies.com/brochures/smart-pro-sp92tb-2.pdf",
+            relatedProductIds: ["smart-pro-sp93", "smart-pro-plus-spp93", "smart-pro-plus"]
+        })
     },
     {
         id: "smart-pro-sp93",
@@ -76,7 +638,18 @@ const PRODUCTS = [
         imageAvailable: true,
         summary: "Product details to be added.",
         price: "₹17,000",
-        previousPrice: "₹17,500"
+        previousPrice: "₹17,500",
+        verifiedDetails: createSmartProVerifiedDetails({
+            model: "SP93TB",
+            paperSizeInches: 3,
+            display: "16 × 2 character",
+            inputPower: "5 V / 2 A travel adapter",
+            usbType: "Type-C",
+            image: "IMAGES/smart-pro-sp93.png",
+            hasBatteryCompartments: true,
+            brochureURL: "https://www.ngxtechnologies.com/brochures/smart-pro-sp92tb-3.pdf",
+            relatedProductIds: ["smart-pro-sp92", "smart-pro-plus-spp93", "smart-pro-plus"]
+        })
     },
     {
         id: "thermal-paper-roll-2-inch",
@@ -183,24 +756,150 @@ const PRODUCTS = [
         title: "Windows Touch POS Machine",
         image: "IMAGES/windows-touch-pos-machine-cutout.png",
         imageAvailable: true,
-        summary: "Windows POS machine for counter billing",
+        summary: "15.6-inch Windows touch POS with an i3 processor, 8 GB RAM and 128 GB SSD.",
         price: "₹53,000",
         previousPrice: "₹55,000",
-        description: "The NGX Windows Touch POS is a Windows POS machine built for counters that run Windows ERP and billing software.",
+        description: "A 15.6-inch Windows POS terminal for counters using Tally, Marg, Busy or other Windows ERP and billing software.",
         features: [
-            "Windows operating system",
+            "Windows 10 64-bit support",
             "15.6-inch capacitive touchscreen",
-            "Ethernet networking",
-            "USB connectivity",
-            "Quad-core processor"
+            "i3 quad-core processor, 8 GB DDR3 RAM and 128 GB SSD",
+            "Ethernet, dual-band Wi-Fi and Bluetooth 4.0",
+            "Four USB 3.0 ports, serial, VGA and HDMI",
+            "Supports external POS printer and barcode scanner"
         ],
         specifications: {
-            "Display": "15.6-inch LCD",
-            "Touch type": "Capacitive",
-            "Processor": "Quad-core",
-            "Connectivity": "Ethernet and USB"
+            "Display": "15.6-inch LCD, 1366 × 768",
+            "Processor": "i3 quad-core",
+            "Memory and storage": "8 GB DDR3 RAM, 128 GB SSD",
+            "Operating system": "Windows 10, 64-bit",
+            "Connectivity": "Ethernet, Wi-Fi, Bluetooth 4.0 and USB"
         },
-        applications: "Retail counters using Tally, Marg, Busy or Windows billing software."
+        applications: "Retail and other counters using Tally, Marg, Busy or another Windows ERP or billing application.",
+        verifiedDetails: {
+            image: "IMAGES/windows-touch-pos-machine-cutout.png",
+            imageCaption: "Windows Touch POS · 15.6-inch touchscreen terminal",
+            paperSize: "15.6-inch touchscreen",
+            summary: "15.6-inch Windows POS terminal for counters running Tally, Marg, Busy or other Windows ERP software.",
+            featuresHeading: "A POS terminal that runs your Windows ERP",
+            overviewHeading: "Windows billing software on a touchscreen terminal",
+            specificationLabel: "SYSTEM SPECIFICATIONS",
+            description: [
+                "The NGX Windows Touch POS is an all-in-one Windows terminal for counters that already use Windows ERP or billing software. Its 15.6-inch capacitive touchscreen, i3 quad-core processor, 8 GB DDR3 RAM and 128 GB SSD are specified to run Tally, Marg, Busy or other Windows billing software.",
+                "The terminal includes Ethernet, Wi-Fi, Bluetooth and four USB 3.0 ports, plus serial, VGA and HDMI connections. It does not have a receipt printer built in; an external POS printer and barcode scanner connect over USB."
+            ],
+            features: [
+                {
+                    icon: "monitor",
+                    title: "15.6-inch capacitive display",
+                    description: "LCD touchscreen with 1366 × 768 pixel maximum resolution and 250-nit brightness."
+                },
+                {
+                    icon: "cpu",
+                    title: "Desktop-class Windows system",
+                    description: "i3 quad-core processor, 8 GB DDR3 memory and a 128 GB SSD."
+                },
+                {
+                    icon: "app-window",
+                    title: "Use your existing Windows software",
+                    description: "Supports Windows 10 64-bit and runs Tally, Marg, Busy or other compatible Windows ERP and billing software."
+                },
+                {
+                    icon: "usb",
+                    title: "Multiple I/O ports",
+                    description: "Four USB 3.0 ports, one DB9 serial port, one network port, VGA, HDMI and audio."
+                },
+                {
+                    icon: "wifi",
+                    title: "Wired and wireless networking",
+                    description: "Ethernet, 2.4/5 GHz 802.11 Wi-Fi and Bluetooth 4.0."
+                },
+                {
+                    icon: "printer",
+                    title: "Connect a receipt printer",
+                    description: "Receipt printer and barcode scanner connect externally over USB; no printer is built into the terminal."
+                }
+            ],
+            specificationGroups: [
+                {
+                    title: "System",
+                    items: [
+                        ["Processor", "i3 quad-core"],
+                        ["System memory", "8 GB DDR3"],
+                        ["Storage", "128 GB SSD"],
+                        ["Supported operating system", "Windows 10, 64-bit"]
+                    ]
+                },
+                {
+                    title: "Display and touch",
+                    items: [
+                        ["LCD size", "15.6 inch"],
+                        ["Maximum resolution", "1366 × 768 px"],
+                        ["Brightness", "250 nits"],
+                        ["Touch screen", "Capacitive"]
+                    ]
+                },
+                {
+                    title: "Ports and connectivity",
+                    items: [
+                        ["USB", "4 × USB 3.0"],
+                        ["Serial (DB9)", "1 port"],
+                        ["Network", "1 port"],
+                        ["VGA", "1 port"],
+                        ["HDMI", "1 port"],
+                        ["Audio", "Available"],
+                        ["Wireless network", "2.4/5 GHz 802.11 Wi-Fi"],
+                        ["Bluetooth", "Bluetooth 4.0"]
+                    ]
+                },
+                {
+                    title: "Power, dimensions and environment",
+                    items: [
+                        ["Power adapter", "110–240 V AC to DC 12 V / 5 A"],
+                        ["Dimensions (W × D × H)", "43 × 17 × 40 cm"],
+                        ["Operating temperature", "5–40 °C"],
+                        ["Storage temperature", "−20–55 °C"]
+                    ]
+                },
+                {
+                    title: "Peripheral compatibility",
+                    items: [
+                        ["Built-in receipt printer", "Not included"],
+                        ["External POS printer", "Connects over USB"],
+                        ["Barcode scanner", "Connects over USB"]
+                    ]
+                }
+            ],
+            demoNote: "The NGX product page does not provide a demonstration video. This space is ready for a matching Windows Touch POS video.",
+            brochureURL: "https://www.ngxtechnologies.com/brochures/windows-touch-pos.pdf",
+            faqs: [
+                {
+                    question: "What is a Windows POS machine?",
+                    answer: "It is an all-in-one point-of-sale terminal running Windows. This touchscreen terminal can run compatible Windows billing software such as Tally, Marg, Busy or another ERP."
+                },
+                {
+                    question: "How much does a Windows Touch POS cost?",
+                    answer: "See the current Divine Technologies price shown above or contact Divine Technologies to confirm current pricing and availability."
+                },
+                {
+                    question: "Does the Windows Touch POS come with billing software?",
+                    answer: "The terminal supports Windows 10 and runs compatible billing software you install, such as Tally, Marg, Busy or your own Windows ERP. The NGX page does not state that billing software is bundled."
+                },
+                {
+                    question: "Windows POS machine or Android POS—which should I choose?",
+                    answer: "The Windows Touch POS is intended for counters that already use Windows ERP software. The NUNIX Android Touch POS runs Android billing apps. Both can connect an external POS printer over USB."
+                },
+                {
+                    question: "Does the Windows Touch POS have a printer built in?",
+                    answer: "No. An external receipt printer, such as a compatible NGX POS printer, connects over USB. A barcode scanner can also connect over USB."
+                },
+                {
+                    question: "Is the Windows Touch POS a complete Windows POS system?",
+                    answer: "It is an all-in-one Windows touchscreen PC for point-of-sale use. Connect a compatible POS printer and barcode scanner over USB and install the Windows billing or ERP software you use."
+                }
+            ],
+            relatedProductIds: ["nunix-pos"]
+        }
     },
     {
         id: "smart-pro-plus-spp93",
@@ -225,7 +924,18 @@ const PRODUCTS = [
             "Printing technology": "Direct thermal",
             "Model": "SPP93TB"
         },
-        applications: "Retail, restaurants, grocery stores and portable 3-inch billing."
+        applications: "Retail, restaurants, grocery stores and portable 3-inch billing.",
+        verifiedDetails: createSmartProVerifiedDetails({
+            model: "SPP93TB",
+            paperSizeInches: 3,
+            display: "192 × 64 graphic",
+            inputPower: "9 V / 4 A",
+            usbType: "Type-A",
+            image: "IMAGES/smart-pro-plus-spp93tb-cutout.png",
+            hasBatteryCompartments: false,
+            brochureURL: "https://www.ngxtechnologies.com/brochures/smart-pro-plus-spp93tb-3-billing-machine.pdf",
+            relatedProductIds: ["smart-pro-plus", "smart-pro-sp92", "smart-pro-sp93"]
+        })
     }
 ];
 
@@ -363,6 +1073,11 @@ function renderProductDetails() {
 
     document.title = `${product.title} | Divine Technologies`;
 
+    if (product.verifiedDetails) {
+        renderVerifiedProductDetails(container, product);
+        return;
+    }
+
     const features = product.features || ["Product features to be added."];
     const specifications = Object.entries(product.specifications || {
         "Product specifications": "To be confirmed by Divine Technologies."
@@ -426,6 +1141,163 @@ function renderProductDetails() {
     if (window.lucide) {
         window.lucide.createIcons();
     }
+}
+
+function renderVerifiedProductDetails(container, product) {
+    const details = product.verifiedDetails;
+    const paperSize = details.paperSize || "2-inch";
+    const imageCaption = details.imageCaption || `${product.model} · ${paperSize} model`;
+    const featuresHeading = details.featuresHeading || "Built for connected billing";
+    const overviewHeading = details.overviewHeading || "Practical billing for retail and food service";
+    const specificationLabel = details.specificationLabel || `MODEL ${product.model}`;
+    const imageContent = details.image
+        ? `<img class="verified-product-image" src="${escapeHTML(details.image)}" alt="${escapeHTML(product.title)}" loading="eager" decoding="async">`
+        : `<div class="verified-product-image-missing" role="img" aria-label="${escapeHTML(product.title)} product image">Product image will be added</div>`;
+    const relatedProducts = details.relatedProductIds
+        .map(id => PRODUCT_BY_ID.get(id))
+        .filter(Boolean);
+
+    container.innerHTML = `<nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="INDEX.HTML">Home</a><span>/</span><a href="SHOP.HTML">Shop</a><span>/</span><span>${escapeHTML(product.title)}</span>
+    </nav>
+    <div class="product-detail-verified">
+        <div class="verified-sticky-layout">
+            <aside class="verified-product-sticky-media" aria-label="${escapeHTML(product.title)} product image">
+                <div class="verified-product-image-frame">
+                    ${imageContent}
+                </div>
+                <p class="verified-gallery-caption">${escapeHTML(imageCaption)}</p>
+            </aside>
+            <div class="verified-product-scroll">
+                <section class="verified-product-intro" aria-labelledby="product-title">
+                <p class="eyebrow">PRODUCT DETAILS</p>
+                <h1 id="product-title">${escapeHTML(product.title)}</h1>
+                <p class="product-model">Model: ${escapeHTML(product.model)}</p>
+                <p class="detail-summary">${escapeHTML(details.summary)}</p>
+                <div class="detail-price">
+                    <strong>${escapeHTML(product.price)}</strong>
+                    <del>${escapeHTML(product.previousPrice)}</del>
+                </div>
+                <p class="verified-availability">Contact us to confirm current availability.</p>
+                <div class="verified-product-actions">
+                    <a href="#" class="button whatsapp-button detail-enquiry" data-product-enquiry="${escapeHTML(product.id)}">
+                        <img class="whatsapp-enquiry-icon" src="IMAGES/whatsapp.svg" alt="">
+                        Enquire about this product on WhatsApp
+                    </a>
+                    <a class="verified-brochure-link" href="${escapeHTML(details.brochureURL)}" target="_blank" rel="noopener noreferrer">
+                        <i data-lucide="file-down" aria-hidden="true"></i>
+                        Download product brochure (PDF)
+                    </a>
+                </div>
+                </section>
+
+        <section class="verified-product-section" aria-labelledby="verified-features-heading" data-product-scroll-reveal>
+            <div class="verified-section-heading">
+                <p class="eyebrow">AT A GLANCE</p>
+                <h2 id="verified-features-heading">${escapeHTML(featuresHeading)}</h2>
+            </div>
+            <div class="verified-feature-grid">
+                ${details.features.map(feature => `<article class="verified-feature">
+                    <span class="verified-feature-icon"><i data-lucide="${escapeHTML(feature.icon)}" aria-hidden="true"></i></span>
+                    <div><h3>${escapeHTML(feature.title)}</h3><p>${escapeHTML(feature.description)}</p></div>
+                </article>`).join("")}
+            </div>
+        </section>
+
+        <section class="verified-product-section verified-description-section" aria-labelledby="verified-description-heading" data-product-scroll-reveal>
+            <div>
+                <p class="eyebrow">PRODUCT OVERVIEW</p>
+                <h2 id="verified-description-heading">${escapeHTML(overviewHeading)}</h2>
+            </div>
+            <div class="verified-description-copy">
+                ${details.description.map(paragraph => `<p>${escapeHTML(paragraph)}</p>`).join("")}
+            </div>
+        </section>
+            </div>
+        </div>
+
+        <div class="verified-product-followup">
+        <section class="verified-product-section verified-specifications-section" aria-labelledby="verified-specs-heading" data-product-scroll-reveal>
+            <div class="verified-section-heading">
+                <p class="eyebrow">${escapeHTML(specificationLabel)}</p>
+                <h2 id="verified-specs-heading">Technical specifications</h2>
+            </div>
+            <div class="verified-specification-grid">
+                ${details.specificationGroups.map(group => `<section class="verified-specification-group">
+                    <h3>${escapeHTML(group.title)}</h3>
+                    <dl>${group.items.map(([label, value]) => `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(value)}</dd></div>`).join("")}</dl>
+                </section>`).join("")}
+            </div>
+        </section>
+
+        <section class="verified-product-section verified-demo-section" aria-labelledby="verified-demo-heading" data-product-scroll-reveal>
+            <div class="verified-section-heading">
+                <p class="eyebrow">PRODUCT DEMONSTRATION</p>
+                <h2 id="verified-demo-heading">See the ${escapeHTML(product.model)} in action</h2>
+            </div>
+            <div class="verified-demo-placeholder">
+                <i data-lucide="circle-play" aria-hidden="true"></i>
+                <p>${escapeHTML(details.demoNote)}</p>
+            </div>
+        </section>
+
+        <section class="verified-product-section" aria-labelledby="verified-faq-heading" data-product-scroll-reveal>
+            <div class="verified-section-heading">
+                <p class="eyebrow">PRODUCT HELP</p>
+                <h2 id="verified-faq-heading">Frequently asked questions</h2>
+            </div>
+            <div class="verified-faq-list">
+                ${details.faqs.map(faq => `<details class="verified-faq">
+                    <summary>${escapeHTML(faq.question)}</summary>
+                    <p>${escapeHTML(faq.answer)}</p>
+                </details>`).join("")}
+            </div>
+        </section>
+
+        ${relatedProducts.length ? `<section class="verified-product-section verified-related-section" aria-labelledby="verified-related-heading" data-product-scroll-reveal>
+            <div class="verified-section-heading">
+                <p class="eyebrow">FROM THE SAME PRODUCT FAMILY</p>
+                <h2 id="verified-related-heading">You may also consider</h2>
+            </div>
+            <div class="product-grid catalogue-grid verified-related-grid">${relatedProducts.map(related => renderProductCard(related)).join("")}</div>
+        </section>` : ""}
+        </div>
+    </div>`;
+
+    bindProductEnquiryLinks(container);
+    if (window.lucide) {
+        window.lucide.createIcons();
+    }
+}
+
+function initializeProductDetailReveal() {
+    const root = document.querySelector(".product-detail-verified");
+    const sections = root && Array.from(root.querySelectorAll("[data-product-scroll-reveal]"));
+    if (!sections || !sections.length ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        typeof IntersectionObserver !== "function") {
+        return;
+    }
+
+    root.classList.add("has-scroll-reveal");
+    let remainingSections = sections.length;
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) {
+                return;
+            }
+
+            entry.target.classList.add("is-scroll-visible");
+            observer.unobserve(entry.target);
+            remainingSections -= 1;
+        });
+
+        if (remainingSections === 0) {
+            observer.disconnect();
+        }
+    }, { threshold: 0.08, rootMargin: "0px 0px -8% 0px" });
+
+    sections.forEach(section => observer.observe(section));
 }
 
 function bindProductEnquiryLinks(root = document) {
@@ -513,7 +1385,7 @@ function initializeProductSpotlight() {
     let hasEnteredHero = false;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    const scheduleNext = (delay = 5000) => {
+    const scheduleNext = (delay = 1500) => {
         window.clearTimeout(rotationTimer);
         if (reducedMotion.matches || document.hidden || !heroVisible) {
             return;
@@ -553,7 +1425,7 @@ function initializeProductSpotlight() {
         window.setTimeout(() => {
             outgoing.classList.remove("is-leaving");
             isTransitioning = false;
-            const delay = replayAfterTransition ? 0 : 5000;
+            const delay = replayAfterTransition ? 0 : 1500;
             replayAfterTransition = false;
             scheduleNext(delay);
         }, 1100);
@@ -568,7 +1440,7 @@ function initializeProductSpotlight() {
     document.addEventListener("visibilitychange", () => {
         window.clearTimeout(rotationTimer);
         if (!document.hidden) {
-            scheduleNext(5000);
+            scheduleNext(1500);
         }
     });
 
@@ -744,6 +1616,7 @@ document.addEventListener("DOMContentLoaded", function () {
     renderCatalogue();
     renderHomepageMissingProducts();
     renderProductDetails();
+    initializeProductDetailReveal();
     initializeProductSpotlight();
     initializeSoftwareFeatureReveal();
     initializeBrandShowcase();
