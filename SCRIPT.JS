@@ -154,6 +154,7 @@ function createSmartProVerifiedDetails(options) {
                 ]
             }
         ],
+        demoVideoId: options.demoVideoId,
         demoNote: `A verified ${options.model} demonstration video is not available in the project yet. This space is ready for a matching product video.`,
         brochureURL: options.brochureURL,
         faqs: [
@@ -624,6 +625,7 @@ const PRODUCTS = [
             inputPower: "5 V / 2 A travel adapter",
             usbType: "Type-C",
             image: "IMAGES/smart-pro-sp92.png",
+            demoVideoId: "g9jmt9Xzl8Y",
             hasBatteryCompartments: true,
             brochureURL: "https://www.ngxtechnologies.com/brochures/smart-pro-sp92tb-2.pdf",
             relatedProductIds: ["smart-pro-sp93", "smart-pro-plus-spp93", "smart-pro-plus"]
@@ -1235,10 +1237,20 @@ function renderVerifiedProductDetails(container, product) {
                 <p class="eyebrow">PRODUCT DEMONSTRATION</p>
                 <h2 id="verified-demo-heading">See the ${escapeHTML(product.model)} in action</h2>
             </div>
-            <div class="verified-demo-placeholder">
-                <i data-lucide="circle-play" aria-hidden="true"></i>
-                <p>${escapeHTML(details.demoNote)}</p>
-            </div>
+            ${details.demoVideoId
+                ? `<div class="verified-demo-video">
+                    <iframe
+                        src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(details.demoVideoId)}?autoplay=1&mute=1&playsinline=1"
+                        title="${escapeHTML(product.model)} product demonstration video"
+                        allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        loading="lazy"
+                        allowfullscreen></iframe>
+                </div>`
+                : `<div class="verified-demo-placeholder">
+                    <i data-lucide="circle-play" aria-hidden="true"></i>
+                    <p>${escapeHTML(details.demoNote)}</p>
+                </div>`}
         </section>
 
         <section class="verified-product-section" aria-labelledby="verified-faq-heading" data-product-scroll-reveal>

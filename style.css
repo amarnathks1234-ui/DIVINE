@@ -2633,6 +2633,20 @@ img {
     max-width: 520px;
 }
 
+.verified-demo-video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #111;
+}
+
+.verified-demo-video iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
 .verified-faq-list {
     border-top: 1px solid #e9e3d9;
 }
