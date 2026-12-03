@@ -1371,6 +1371,14 @@ function initializeProductSpotlight() {
         return;
     }
 
+    const compactSpotlightProductIds = new Set([
+        "handheld-ticketing",
+        "nunix-pos",
+        "palmtec-amphibia",
+        "bluetooth-desktop-receipt-printer",
+        "windows-touch-pos",
+        "smart-billing-software"
+    ]);
     const products = PRODUCTS.filter(product => product.imageAvailable && product.image);
     if (!products.length) {
         console.error("Product spotlight requires at least one available product image.");
@@ -1425,6 +1433,7 @@ function initializeProductSpotlight() {
         isTransitioning = true;
         incomingImage.src = preloadedImages[nextProduct].src;
         incomingImage.alt = products[nextProduct].title;
+        incoming.classList.toggle("is-compact-product", compactSpotlightProductIds.has(products[nextProduct].id));
         incoming.classList.add("is-entering");
 
         window.requestAnimationFrame(() => {
@@ -1452,6 +1461,7 @@ function initializeProductSpotlight() {
     const firstImage = layers[0].querySelector("img");
     firstImage.src = products[0].image;
     firstImage.alt = products[0].title;
+    layers[0].classList.toggle("is-compact-product", compactSpotlightProductIds.has(products[0].id));
     layers[0].classList.add("is-active");
     stage.setAttribute("aria-label", `${products[0].title}, featured product`);
 
@@ -1654,6 +1664,83 @@ document.addEventListener("DOMContentLoaded", function () {
         productTrack.append(duplicateGroup);
         productMarquee.classList.add("is-marquee");
         bindProductEnquiryLinks(duplicateGroup);
+
+        const marqueeAnimation = productTrack.getAnimations()[0];
+        if (marqueeAnimation && marqueeAnimation.effect) {
+            let activePointer = null;
+            let suppressClickUntil = 0;
+
+            productMarquee.addEventListener("dragstart", function (event) {
+                event.preventDefault();
+            });
+
+            productMarquee.addEventListener("pointerdown", function (event) {
+                if (activePointer || !event.isPrimary || (event.pointerType !== "touch" && !window.matchMedia("(max-width: 700px)").matches) || (event.pointerType === "mouse" && event.button !== 0)) {
+                    return;
+                }
+
+                const animationDuration = marqueeAnimation.effect.getTiming().duration;
+                const loopWidth = productTrack.scrollWidth / 2;
+                if (typeof animationDuration !== "number" || animationDuration <= 0 || loopWidth <= 0) {
+                    return;
+                }
+
+                const currentTime = Number(marqueeAnimation.currentTime) || 0;
+                activePointer = {
+                    id: event.pointerId,
+                    startX: event.clientX,
+                    startTime: currentTime,
+                    duration: animationDuration,
+                    loopWidth: loopWidth,
+                    moved: false
+                };
+                marqueeAnimation.pause();
+            });
+
+            window.addEventListener("pointermove", function (event) {
+                if (!activePointer || event.pointerId !== activePointer.id) {
+                    return;
+                }
+
+                const delta = event.clientX - activePointer.startX;
+                if (!activePointer.moved && Math.abs(delta) < 6) {
+                    return;
+                }
+
+                if (!activePointer.moved) {
+                    activePointer.moved = true;
+                    productMarquee.classList.add("is-dragging");
+                }
+
+                const startProgress = ((activePointer.startTime % activePointer.duration) + activePointer.duration) % activePointer.duration / activePointer.duration;
+                const position = -startProgress * activePointer.loopWidth + delta;
+                const wrappedDistance = ((-position % activePointer.loopWidth) + activePointer.loopWidth) % activePointer.loopWidth;
+                marqueeAnimation.currentTime = wrappedDistance / activePointer.loopWidth * activePointer.duration;
+            });
+
+            function finishMarqueeDrag(event) {
+                if (!activePointer || event.pointerId !== activePointer.id) {
+                    return;
+                }
+
+                if (activePointer.moved) {
+                    suppressClickUntil = Date.now() + 400;
+                    productMarquee.classList.remove("is-dragging");
+                }
+
+                activePointer = null;
+                marqueeAnimation.play();
+            }
+
+            window.addEventListener("pointerup", finishMarqueeDrag);
+            window.addEventListener("pointercancel", finishMarqueeDrag);
+            productMarquee.addEventListener("click", function (event) {
+                if (Date.now() < suppressClickUntil && event.target instanceof Element && event.target.closest("a")) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            }, true);
+        }
     }
 
     const searchInput = document.getElementById("productSearch");

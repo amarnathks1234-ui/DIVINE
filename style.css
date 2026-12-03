@@ -120,6 +120,55 @@ button {
     padding: 10px 22px;
 }
 
+.navigation .index-official-link {
+    display: inline-flex;
+    flex: 0 0 36px;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    box-sizing: border-box;
+    padding: 4px;
+    border: 1px solid #d8d8d8;
+    border-radius: 50%;
+    background: #fff;
+    transition: border-color .2s, background-color .2s;
+}
+
+.navigation .index-official-link svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+}
+
+.index-official-wheel {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: index-official-wheel-rotate 6s linear infinite;
+}
+
+@keyframes index-official-wheel-rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .index-official-wheel {
+        animation: none;
+    }
+}
+
+.navigation .index-official-link:hover {
+    border-color: var(--orange);
+    background: #fff;
+}
+
+.navigation .index-official-link:focus-visible {
+    outline: 2px solid var(--orange-dark);
+    outline-offset: 3px;
+}
+
 .header-actions {
     display: flex;
     align-items: center;
@@ -882,6 +931,13 @@ button {
     margin: 6px 0 9px;
 }
 
+.products-layout .homepage-product-summary {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+}
+
 .price {
     display: flex;
     flex-wrap: wrap;
@@ -1364,6 +1420,10 @@ img {
         border-radius: 7px;
     }
 
+    .navigation .index-official-link {
+        display: none;
+    }
+
     /* Hero */
     .hero-inner {
         width: calc(100% - 40px);
@@ -1755,15 +1815,19 @@ img {
     }
 
     .product-grid.is-marquee {
-        overflow-x: auto;
+        overflow-x: hidden;
         overflow-y: hidden;
-        overscroll-behavior-x: contain;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: thin;
+        touch-action: pan-y;
     }
 
-    .product-grid.is-marquee:active .product-track {
-        animation-play-state: paused;
+    .product-grid.is-marquee:hover .product-track,
+    .product-grid.is-marquee:focus-within .product-track {
+        animation-play-state: running;
+    }
+
+    .product-grid.is-marquee.is-dragging {
+        cursor: grabbing;
+        user-select: none;
     }
 
     .product-grid.is-marquee .product-track-group {
@@ -3249,6 +3313,10 @@ img {
     max-height: 100%;
     object-fit: contain;
     filter: drop-shadow(0 24px 22px rgba(38, 31, 23, .2));
+}
+
+.cinematic-product-art.is-compact-product img {
+    transform: scale(.8);
 }
 
 .cinematic-product-art.is-active {
