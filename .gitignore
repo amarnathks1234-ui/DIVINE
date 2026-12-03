@@ -1,0 +1,9 @@
+.vscode/
+.env
+.env.*
+!.env.example
+*.map
+*.bak
+*.backup
+*.old
+*~

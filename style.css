@@ -2647,6 +2647,10 @@ img {
     border: 0;
 }
 
+.verified-demo-watch-link {
+    margin-top: 16px;
+}
+
 .verified-faq-list {
     border-top: 1px solid #e9e3d9;
 }
@@ -2757,6 +2761,12 @@ img {
     grid-template-columns: minmax(0, 1fr) minmax(220px, .7fr);
     gap: 20px;
     align-items: center;
+}
+
+.software-demo-image {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 .contact-page {

@@ -185,7 +185,7 @@ const PRODUCTS = [
         name: "Smart Pro Plus",
         model: "SPP92TB",
         title: "Smart Pro Plus SPP92TB",
-        image: "IMAGES/smart-pro-plus.png",
+        image: "images/smart-pro-plus.png",
         imageAvailable: true,
         summary: "2-inch Table Top Billing Machine",
         price: "₹18,000",
@@ -202,7 +202,7 @@ const PRODUCTS = [
         },
         applications: "Retail & restaurant, as stated on the homepage.",
         verifiedDetails: {
-            image: "IMAGES/smart-pro-plus-spp92tb-cutout.png",
+            image: "images/smart-pro-plus-spp92tb-cutout.png",
             summary: "Portable 2-inch direct-thermal billing with Wi-Fi, Bluetooth and XPOS Lite data management.",
             description: [
                 "The SPP92TB is a portable billing machine with a 2-inch direct-thermal printer, keypad and graphic display. Built-in Wi-Fi and Bluetooth connect it with NGX XPOS Lite for data and device management.",
@@ -297,7 +297,7 @@ const PRODUCTS = [
                     ]
                 }
             ],
-            demoNote: "A verified SPP92TB demonstration video is not available in the project yet. This space is ready for a matching product video.",
+            demoVideoId: "g9jmt9Xzl8Y",
             brochureURL: "https://www.ngxtechnologies.com/brochures/smart-pro-plus-spp92tb-2-billing-machine.pdf",
             faqs: [
                 {
@@ -325,7 +325,7 @@ const PRODUCTS = [
         name: "Handheld Ticketing Machine",
         model: "HTM210",
         title: "Handheld Ticketing Machine",
-        image: "IMAGES/handheld-ticketing.png",
+        image: "images/handheld-ticketing.png",
         imageAvailable: true,
         summary: "HTM210 handheld ticketing and billing machine with a 2-inch thermal printer and up to 1,000 receipts per charge.",
         price: "₹9,500",
@@ -348,7 +348,7 @@ const PRODUCTS = [
         },
         applications: "Bus ticketing, microfinance and loan collection, parking, billing, toll plazas, van distribution and food trucks.",
         verifiedDetails: {
-            image: "IMAGES/handheld-ticketing.png",
+            image: "images/handheld-ticketing.png",
             imageCaption: "HTM210 · handheld ticketing and billing",
             paperSize: "2-inch",
             summary: "435 g handheld ticketing and billing with a 2-inch printer and up to 1,000 receipts per charge.",
@@ -462,7 +462,7 @@ const PRODUCTS = [
         name: "NUNIX Android Touch POS",
         model: "NUNIX",
         title: "NUNIX Android Touch POS",
-        image: "IMAGES/nunix-android-touch-pos.png",
+        image: "images/nunix-android-touch-pos.png",
         imageAvailable: true,
         summary: "14.1-inch Android touch POS with a quad-core processor, Wi-Fi, Bluetooth and Ethernet.",
         price: "₹41,250",
@@ -484,7 +484,7 @@ const PRODUCTS = [
         },
         applications: "Retail, restaurants and service businesses; the NGX page also names larger restaurants and supermarkets.",
         verifiedDetails: {
-            image: "IMAGES/nunix-android-touch-pos.png",
+            image: "images/nunix-android-touch-pos.png",
             imageCaption: "NUNIX · 14.1-inch Android touch POS",
             paperSize: "14.1-inch touchscreen",
             summary: "14.1-inch Android touchscreen POS with quad-core processing, Wi-Fi, Bluetooth and Ethernet.",
@@ -602,7 +602,7 @@ const PRODUCTS = [
         name: "Palmtec Amphibia",
         model: "",
         title: "Palmtec Amphibia",
-        image: "IMAGES/palmtec-amphibia.png",
+        image: "images/palmtec-amphibia.png",
         imageAvailable: true,
         summary: "Product details to be added.",
         price: "₹10,500",
@@ -613,7 +613,7 @@ const PRODUCTS = [
         name: "Smart Pro",
         model: "SP92TB",
         title: "Smart Pro SP92TB",
-        image: "IMAGES/smart-pro-sp92.png",
+        image: "images/smart-pro-sp92.png",
         imageAvailable: true,
         summary: "Product details to be added.",
         price: "₹14,000",
@@ -624,7 +624,7 @@ const PRODUCTS = [
             display: "16 × 2 character",
             inputPower: "5 V / 2 A travel adapter",
             usbType: "Type-C",
-            image: "IMAGES/smart-pro-sp92.png",
+            image: "images/smart-pro-sp92.png",
             demoVideoId: "g9jmt9Xzl8Y",
             hasBatteryCompartments: true,
             brochureURL: "https://www.ngxtechnologies.com/brochures/smart-pro-sp92tb-2.pdf",
@@ -636,7 +636,7 @@ const PRODUCTS = [
         name: "Smart Pro",
         model: "SP93TB",
         title: "Smart Pro SP93TB",
-        image: "IMAGES/smart-pro-sp93.png",
+        image: "images/smart-pro-sp93.png",
         imageAvailable: true,
         summary: "Product details to be added.",
         price: "₹17,000",
@@ -647,7 +647,8 @@ const PRODUCTS = [
             display: "16 × 2 character",
             inputPower: "5 V / 2 A travel adapter",
             usbType: "Type-C",
-            image: "IMAGES/smart-pro-sp93.png",
+            image: "images/smart-pro-sp93.png",
+            demoVideoId: "g9jmt9Xzl8Y",
             hasBatteryCompartments: true,
             brochureURL: "https://www.ngxtechnologies.com/brochures/smart-pro-sp92tb-3.pdf",
             relatedProductIds: ["smart-pro-sp92", "smart-pro-plus-spp93", "smart-pro-plus"]
@@ -658,7 +659,7 @@ const PRODUCTS = [
         name: "Thermal Paper Roll",
         model: "57mm",
         title: "Thermal Paper Roll 2 Inch (57mm)",
-        image: "IMAGES/thermal-paper-roll-2-inch-57mm-cutout.png",
+        image: "images/thermal-paper-roll-2-inch-57mm-cutout.png",
         imageAvailable: true,
         summary: "57 mm premium thermal receipt roll",
         price: "₹13",
@@ -683,7 +684,7 @@ const PRODUCTS = [
         name: "Thermal Paper Roll",
         model: "79mm",
         title: "Thermal Paper Roll 3 Inch (79mm)",
-        image: "IMAGES/thermal-paper-roll-3-inch-79mm-cutout.png",
+        image: "images/thermal-paper-roll-3-inch-79mm-cutout.png",
         imageAvailable: true,
         summary: "79 mm premium thermal receipt roll",
         price: "₹40",
@@ -708,7 +709,7 @@ const PRODUCTS = [
         name: "Smart Billing Software",
         model: "",
         title: "Smart Billing Software",
-        image: "IMAGES/smart-billing-software.png",
+        image: "images/smart-billing-software.png",
         imageAvailable: true,
         summary: "Complete business management software with mobile app",
         price: "₹4,500",
@@ -730,7 +731,7 @@ const PRODUCTS = [
         name: "Bluetooth Desktop Receipt Printer",
         model: "UTKARSH 2.0 Ultra Premium",
         title: "Bluetooth Desktop Receipt Printer",
-        image: "IMAGES/bluetooth-desktop-receipt-printer-cutout.png",
+        image: "images/bluetooth-desktop-receipt-printer-cutout.png",
         imageAvailable: true,
         summary: "80 mm high-speed desktop receipt printer",
         price: "₹7,500",
@@ -756,7 +757,7 @@ const PRODUCTS = [
         name: "Windows Touch POS Machine",
         model: "NGX",
         title: "Windows Touch POS Machine",
-        image: "IMAGES/windows-touch-pos-machine-cutout.png",
+        image: "images/windows-touch-pos-machine-cutout.png",
         imageAvailable: true,
         summary: "15.6-inch Windows touch POS with an i3 processor, 8 GB RAM and 128 GB SSD.",
         price: "₹53,000",
@@ -779,7 +780,7 @@ const PRODUCTS = [
         },
         applications: "Retail and other counters using Tally, Marg, Busy or another Windows ERP or billing application.",
         verifiedDetails: {
-            image: "IMAGES/windows-touch-pos-machine-cutout.png",
+            image: "images/windows-touch-pos-machine-cutout.png",
             imageCaption: "Windows Touch POS · 15.6-inch touchscreen terminal",
             paperSize: "15.6-inch touchscreen",
             summary: "15.6-inch Windows POS terminal for counters running Tally, Marg, Busy or other Windows ERP software.",
@@ -908,7 +909,7 @@ const PRODUCTS = [
         name: "Smart Pro Plus",
         model: "SPP93TB",
         title: "Smart Pro Plus SPP93TB",
-        image: "IMAGES/smart-pro-plus-spp93tb-cutout.png",
+        image: "images/smart-pro-plus-spp93tb-cutout.png",
         imageAvailable: true,
         summary: "3-inch portable direct thermal billing machine",
         price: "₹21,000",
@@ -933,7 +934,8 @@ const PRODUCTS = [
             display: "192 × 64 graphic",
             inputPower: "9 V / 4 A",
             usbType: "Type-A",
-            image: "IMAGES/smart-pro-plus-spp93tb-cutout.png",
+            image: "images/smart-pro-plus-spp93tb-cutout.png",
+            demoVideoId: "mnHC4Uii2iw",
             hasBatteryCompartments: false,
             brochureURL: "https://www.ngxtechnologies.com/brochures/smart-pro-plus-spp93tb-3-billing-machine.pdf",
             relatedProductIds: ["smart-pro-plus", "smart-pro-sp92", "smart-pro-sp93"]
@@ -962,7 +964,7 @@ function escapeHTML(value) {
 }
 
 function productDetailURL(product) {
-    return `PRODUCT.HTML?product=${encodeURIComponent(product.id)}`;
+    return `product.html?product=${encodeURIComponent(product.id)}`;
 }
 
 function productImagePlaceholder(product, className) {
@@ -971,7 +973,7 @@ function productImagePlaceholder(product, className) {
         let sizeClass = "";
 
         if (product.id === "smart-pro-plus" && className === "product-detail-image-placeholder") {
-            imageSource = "IMAGES/smart-pro-plus-spp92tb-cutout.png";
+            imageSource = "images/smart-pro-plus-spp92tb-cutout.png";
         } else if (product.id === "smart-pro-plus") {
             sizeClass = " smart-pro-plus-image";
         }
@@ -999,7 +1001,7 @@ function renderProductCard(product, includeWhatsapp = false) {
     const whatsappButton = includeWhatsapp && missingIds.has(product.id)
         ? `<a href="#" class="whatsapp-product" data-product-enquiry="${escapeHTML(product.id)}"
                aria-label="WhatsApp enquiry for ${escapeHTML(product.title)}">
-                <img src="IMAGES/whatsapp.svg" alt="">
+                <img src="images/whatsapp.svg" alt="">
                 <span>WHATSAPP</span>
             </a>`
         : "";
@@ -1068,7 +1070,7 @@ function renderProductDetails() {
         container.innerHTML = `<div class="notice-card">
             <h1>Product not found</h1>
             <p>Please choose a product from the catalogue.</p>
-            <a class="button primary-button" href="SHOP.HTML">Browse Products</a>
+            <a class="button primary-button" href="shop.html">Browse Products</a>
         </div>`;
         return;
     }
@@ -1089,7 +1091,7 @@ function renderProductDetails() {
     const applications = product.applications || "Suitable applications to be confirmed by Divine Technologies.";
 
     container.innerHTML = `<nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="INDEX.HTML">Home</a><span>/</span><a href="SHOP.HTML">Shop</a><span>/</span><span>${escapeHTML(product.title)}</span>
+        <a href="index.html">Home</a><span>/</span><a href="shop.html">Shop</a><span>/</span><span>${escapeHTML(product.title)}</span>
     </nav>
     <div class="product-detail-layout">
         <div class="product-detail-media">
@@ -1107,7 +1109,7 @@ function renderProductDetails() {
             </div>
             <p class="detail-description">${escapeHTML(description)}</p>
             <a href="#" class="button whatsapp-button detail-enquiry" data-product-enquiry="${escapeHTML(product.id)}">
-                <img class="whatsapp-enquiry-icon" src="IMAGES/whatsapp.svg" alt="">
+                <img class="whatsapp-enquiry-icon" src="images/whatsapp.svg" alt="">
                 Enquire about this product on WhatsApp
             </a>
         </div>
@@ -1160,7 +1162,7 @@ function renderVerifiedProductDetails(container, product) {
         .filter(Boolean);
 
     container.innerHTML = `<nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="INDEX.HTML">Home</a><span>/</span><a href="SHOP.HTML">Shop</a><span>/</span><span>${escapeHTML(product.title)}</span>
+        <a href="index.html">Home</a><span>/</span><a href="shop.html">Shop</a><span>/</span><span>${escapeHTML(product.title)}</span>
     </nav>
     <div class="product-detail-verified">
         <div class="verified-sticky-layout">
@@ -1183,7 +1185,7 @@ function renderVerifiedProductDetails(container, product) {
                 <p class="verified-availability">Contact us to confirm current availability.</p>
                 <div class="verified-product-actions">
                     <a href="#" class="button whatsapp-button detail-enquiry" data-product-enquiry="${escapeHTML(product.id)}">
-                        <img class="whatsapp-enquiry-icon" src="IMAGES/whatsapp.svg" alt="">
+                        <img class="whatsapp-enquiry-icon" src="images/whatsapp.svg" alt="">
                         Enquire about this product on WhatsApp
                     </a>
                     <a class="verified-brochure-link" href="${escapeHTML(details.brochureURL)}" target="_blank" rel="noopener noreferrer">
@@ -1246,7 +1248,11 @@ function renderVerifiedProductDetails(container, product) {
                         referrerpolicy="${window.location.protocol === 'https:' ? 'no-referrer-when-downgrade' : 'strict-origin-when-cross-origin'}"
                         loading="lazy"
                         allowfullscreen></iframe>
-                </div>`
+                </div>
+                <a class="button primary-button verified-demo-watch-link"
+                    href="https://youtu.be/${encodeURIComponent(details.demoVideoId)}"
+                    target="_blank"
+                    rel="noopener noreferrer">Watch this video on YouTube</a>`
                 : `<div class="verified-demo-placeholder">
                     <i data-lucide="circle-play" aria-hidden="true"></i>
                     <p>${escapeHTML(details.demoNote)}</p>
